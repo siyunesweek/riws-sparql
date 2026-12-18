@@ -1,0 +1,222 @@
+# Práctica Web Semántica
+
+- **Universidad:** Universidade da Coruña — Facultad de Informática
+- **Titulación:** Máster Universitario en Ingeniería Informática (MUEI)
+- **Asignatura:** Recuperación de Información y Web Semántica (RIWS)
+- **Curso:** 2026/2027
+- **Convocatoria:** Enero (1ª Edición Ordinaria)
+- **Fecha límite de entrega:**  23:59 del lunes 28 de diciembre de 2026.
+- **Versión:** v2, 2026-12-12.
+
+## Identificación del grupo
+
+Esta práctica se realiza en grupos de **2 personas**. Rellenad vuestros datos sin eliminar los comentarios delimitadores:
+
+- **Alumno 1 (Apellidos, Nombre):** <!-- INICIO RESPUESTA -->Pérez Gómara, Miguel<!-- FIN RESPUESTA -->
+- **Alumno 2 (Apellidos, Nombre):** <!-- INICIO RESPUESTA -->He, Siyuan<!-- FIN RESPUESTA -->
+
+---
+
+## Instrucciones de formato y entrega
+1. **Estructura de la entrega:** Uno solo de los integrantes del grupo subirá al Campus Virtual un único archivo `.zip` nombrado sin espacios ni tildes con el formato `<Alumno1_Apellido1>_y_<Alumno2_Apellido1>_PrWS.zip` (ej. `Smith_y_Perez_PrWS.zip`) con la siguiente estructura:
+   ```text
+   <Alumno1_Apellido1>_y_<Alumno2_Apellido1>_PrWS.zip
+   ├── PrWS.md
+   └── img/
+       ├── ej01_resultado.png
+       ├── ej02.01_resultado.png
+       ├── ej02.02_resultado.png
+       └── ...
+   ```
+2. **Edición del documento:** Escribid todas vuestras respuestas **exclusivamente** entre los delimitadores `<!-- INICIO RESPUESTA -->` y `<!-- FIN RESPUESTA -->`. No modifiquéis los títulos ni los enunciados.
+3. **Código reproducible:** Incluid cada consulta en un bloque de código ```` ```sparql ```` (y los datos del Ejercicio 8 en bloques ```` ```turtle ```` y ```` ```json ````) para permitir su copia y ejecución directa.
+4. **Capturas de pantalla obligatorias:** Todas las capturas deben guardarse en `img/` en formato `.png` respetando los nombres indicados. Como evidencia de ejecución real:
+   - En ejecuciones locales (**Jena ARQ / RIOT**), la captura debe mostrar el **prompt completo del terminal** (usuario/directorio de trabajo), el comando ejecutado y la salida obtenida.
+   - En ejecuciones web (**endpoints SPARQL**), la captura debe incluir la **barra de direcciones del navegador**, la consulta y los resultados.
+
+---
+
+## Recursos
+
+- **Datasets `sparqlIn11Minutes.zip` y `ex012.ttl`:** [https://www.learningsparql.com/2ndeditionexamples/](https://www.learningsparql.com/2ndeditionexamples/)
+- **DBpedia SPARQL Endpoint:** [https://dbpedia.org/sparql](https://dbpedia.org/sparql)
+- **Endpoints públicos recomendados (Ej. 7):**
+  - Wikidata Query Service: [https://query.wikidata.org/](https://query.wikidata.org/)
+  - Datos Abiertos España (datos.gob.es): [https://datos.gob.es/sparql](https://datos.gob.es/sparql) (guía y ejemplos: [https://datos.gob.es/ejemplos-sparql](https://datos.gob.es/ejemplos-sparql))
+- **Vocabulario Schema.org (Ej. 8):**
+  - Jerarquía completa: [https://schema.org/docs/full.html](https://schema.org/docs/full.html)
+  - Validador online (JSON-LD): [https://validator.schema.org/](https://validator.schema.org/)
+
+---
+
+## Ejercicio 1
+
+> Utilizando **Jena ARQ** sobre el archivo `sparqlIn11Minutes.ttl`, plantead una consulta para obtener: **nombre, apellidos y cargo** en la empresa de todos los empleados que **no realizaron** el curso de orientación.
+
+<!-- INICIO RESPUESTA -->
+```sparql
+PREFIX vcard: <http://www.w3.org/2006/vcard/ns#>
+PREFIX sn: <http://www.snee.com/hr/>
+
+SELECT ?Nombre ?Apellidos ?Cargo
+FROM <sparqlIn11Minutes.ttl>
+WHERE{
+   ?person vcard:given-name ?Nombre .
+   ?person vcard:family-name ?Apellidos . 
+   ?person vcard:title ?Cargo . 
+   FILTER NOT EXISTS
+    { ?person sn:completedOrientation ?oDate . }
+}
+```
+
+![Resultado Ejercicio 1](img/ej01_resultado.png)
+<!-- FIN RESPUESTA -->
+
+---
+
+## Ejercicio 2
+
+> Utilizando **Jena ARQ** sobre `sparqlIn11Minutes.ttl`, plantead una consulta para obtener: **`"Apellido, Nombre"`** (en ese formato y en una única columna), **cargo** en la empresa y **fecha** del curso de orientación, para todos los empleados que hayan realizado dicho curso **con posterioridad al 1 de marzo de 2015**.
+
+<!-- INICIO RESPUESTA -->
+```sparql
+# Escribid aquí la consulta SPARQL
+```
+
+**Breve nota sobre el tipo de dato de la fecha:**
+
+![Resultado Ejercicio 2](img/ej02_resultado.png)
+<!-- FIN RESPUESTA -->
+
+---
+
+## Ejercicio 3
+
+> Utilizando **Jena ARQ** sobre `sparqlIn11Minutes.ttl` y los operadores vistos en clase, plantead (**enunciado y código**) una consulta de interés propia.
+
+<!-- INICIO RESPUESTA -->
+**Enunciado propuesto:**
+
+```sparql
+# Escribid aquí la consulta SPARQL
+```
+
+![Resultado Ejercicio 3](img/ej03_resultado.png)
+<!-- FIN RESPUESTA -->
+
+---
+
+## Ejercicio 4
+
+> Utilizando **Jena ARQ** sobre el archivo `ex012.ttl`, plantead una consulta para obtener **nombre y dirección de correo** de todos los contactos que tengan una dirección de correo de **Gmail**.
+
+<!-- INICIO RESPUESTA -->
+```sparql
+# Escribid aquí la consulta SPARQL
+```
+
+![Resultado Ejercicio 4](img/ej04_resultado.png)
+<!-- FIN RESPUESTA -->
+
+---
+
+## Ejercicio 5
+
+> Sobre **DBpedia** (`[https://dbpedia.org/sparql](https://dbpedia.org/sparql)`), plantead una consulta para obtener la **URI, el nombre completo** (etiqueta legible filtrada por idioma) y la **fecha de nacimiento** de **10 tenistas**, ordenados por fecha de nacimiento.
+
+<!-- INICIO RESPUESTA -->
+```sparql
+# Escribid aquí la consulta SPARQL
+```
+
+![Resultado Ejercicio 5](img/ej05_resultado.png)
+<!-- FIN RESPUESTA -->
+
+---
+
+## Ejercicio 6
+
+> Sobre **DBpedia**, plantead (**enunciado y código**) una consulta sobre un tema de vuestro interés. Se valorará el uso de `rdfs:label` con filtrado de idioma, el correcto manejo de tipos de datos, el formato de salida y la complejidad de la consulta (filtros, `OPTIONAL`, agregaciones o modificadores).
+
+<!-- INICIO RESPUESTA -->
+**Enunciado propuesto:**
+
+```sparql
+# Escribid aquí la consulta SPARQL
+```
+
+![Resultado Ejercicio 6](img/ej06_resultado.png)
+<!-- FIN RESPUESTA -->
+
+---
+
+## Ejercicio 7
+
+> Buscad y analizad **dos conjuntos de datos RDF** disponibles en Internet distintos de DBpedia (por ejemplo, Wikidata, datos.gob.es u otros datasets activos del LOD Cloud). Para cada conjunto de datos:
+> 1. Describid su utilidad/propósito, clases o propiedades principales y dirección del endpoint SPARQL (junto con cualquier configuración necesaria).
+> 2. Plantead (**enunciado y código**) una consulta de interés y adjuntad la captura de su ejecución.
+
+### 7.1. Dataset 1
+
+<!-- INICIO RESPUESTA -->
+- **Nombre y propósito:**
+- **Endpoint SPARQL:**
+- **Vocabularios / campos principales:**
+- **Enunciado de la consulta:**
+
+```sparql
+# Escribid aquí la consulta SPARQL
+```
+
+![Resultado Ejercicio 7.1](img/ej07_dataset1.png)
+<!-- FIN RESPUESTA -->
+
+### 7.2. Dataset 2
+
+<!-- INICIO RESPUESTA -->
+- **Nombre y propósito:**
+- **Endpoint SPARQL:**
+- **Vocabularios / campos principales:**
+- **Enunciado de la consulta:**
+
+```sparql
+# Escribid aquí la consulta SPARQL
+```
+
+![Resultado Ejercicio 7.2](img/ej07_dataset2.png)
+<!-- FIN RESPUESTA -->
+
+---
+
+## Ejercicio 8
+
+> Sobre un dominio de vuestro interés (películas, videojuegos, libros, productos, eventos, cursos, etc.):
+> 1. Generad manualmente un conjunto de datos en formato **Turtle** reutilizando **Schema.org** (`@prefix schema: [https://schema.org/](https://schema.org/) .`), complementado opcionalmente con otros vocabularios (`dcterms:`, `foaf:`, etc.). Incluid múltiples entidades relacionadas entre sí, tipos de datos `xsd:` explícitos (fechas, números) y, al menos, un enlace externo (`schema:sameAs`) a Wikidata o DBpedia.
+> 2. Validad la sintaxis del archivo con **`riot --validate`** (Apache Jena) y convertidlo a **JSON-LD** mediante **`riot --output=JSONLD`** (podéis comprobar opcionalmente la estructura resultante en [https://validator.schema.org/](https://validator.schema.org/)). Adjuntad la captura de los comandos en terminal y el JSON-LD generado.
+> 3. Plantead (**enunciado y código**) una consulta SPARQL de interés sobre vuestro grafo (usando cláusulas vistas en clase como `FILTER`, `OPTIONAL`, `ORDER BY` o agregaciones), ejecutadla con **Jena ARQ** y adjuntad la captura del resultado.
+>
+> *Nota:* Sed coherentes con el namespace de Schema.org (`[https://schema.org/](https://schema.org/)`) tanto en vuestro archivo `.ttl` como en el `PREFIX` de la consulta SPARQL.
+
+<!-- INICIO RESPUESTA -->
+**Descripción del dominio y tipos/propiedades de Schema.org utilizados:**
+
+```turtle
+# Escribid aquí vuestro grafo RDF en formato Turtle
+```
+
+**Salida en JSON-LD generada con `riot --output=JSONLD`:**
+
+```json
+// Pegad aquí el JSON-LD generado
+```
+
+![Validación y conversión RIOT Ejercicio 8](img/ej08_validacion.png)
+
+**Enunciado de la consulta propuesta:**
+
+```sparql
+# Escribid aquí la consulta SPARQL
+```
+
+![Resultado Ejercicio 8](img/ej08_resultado.png)
+<!-- FIN RESPUESTA -->
