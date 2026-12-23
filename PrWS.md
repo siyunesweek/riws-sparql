@@ -134,7 +134,16 @@ ORDER BY DESC(?NumCursos) ?Apellidos
 
 <!-- INICIO RESPUESTA -->
 ```sparql
-# Escribid aquí la consulta SPARQL
+PREFIX ab: <http://learningsparql.com/ns/addressbook#>
+
+SELECT ?firstName ?lastName ?email
+FROM <https://www.learningsparql.com/2ndeditionexamples/ex012.ttl>
+WHERE {
+   ?person ab:firstName ?firstName .
+   ?person ab:lastName ?lastName .
+   ?person ab:email ?email .
+   FILTER(REGEX(?email, "@gmail\\.com$", "i"))
+}
 ```
 
 ![Resultado Ejercicio 4](img/ej04_resultado.png)
