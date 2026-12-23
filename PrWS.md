@@ -80,10 +80,21 @@ WHERE{
 
 <!-- INICIO RESPUESTA -->
 ```sparql
-# Escribid aquí la consulta SPARQL
+PREFIX vcard: <http://www.w3.org/2006/vcard/ns#>
+PREFIX sn: <http://www.snee.com/hr/>
+
+SELECT (CONCAT(?familyName, ", ", ?givenName) AS ?Empleado) ?Cargo ?Fecha
+FROM <sparqlIn11Minutes.ttl>
+WHERE {
+   ?person vcard:given-name ?givenName .
+   ?person vcard:family-name ?familyName .
+   ?person vcard:title ?Cargo .
+   ?person sn:completedOrientation ?Fecha .
+   FILTER(?Fecha > "2015-03-01")
+}
 ```
 
-**Breve nota sobre el tipo de dato de la fecha:**
+**Breve nota sobre el tipo de dato de la fecha: Las fechas son strings, es decir, textos literales entonces se comprar como cadena con el formato AAAA-MM-DD.**
 
 ![Resultado Ejercicio 2](img/ej02_resultado.png)
 <!-- FIN RESPUESTA -->
@@ -95,10 +106,21 @@ WHERE{
 > Utilizando **Jena ARQ** sobre `sparqlIn11Minutes.ttl` y los operadores vistos en clase, plantead (**enunciado y código**) una consulta de interés propia.
 
 <!-- INICIO RESPUESTA -->
-**Enunciado propuesto:**
+**Enunciado propuesto: Número de cursos de orientación de cada empleado y fecha del último, ordenado de más a menos cursos**
 
 ```sparql
-# Escribid aquí la consulta SPARQL
+PREFIX vcard: <http://www.w3.org/2006/vcard/ns#>
+PREFIX sn: <http://www.snee.com/hr/>
+
+SELECT ?Nombre ?Apellidos (COUNT(?fecha) AS ?NumCursos) (MAX(?fecha) AS ?UltimoCurso)
+FROM <sparqlIn11Minutes.ttl>
+WHERE {
+  ?person vcard:given-name ?Nombre ;
+          vcard:family-name ?Apellidos .
+  OPTIONAL { ?person sn:completedOrientation ?fecha . }
+}
+GROUP BY ?person ?Nombre ?Apellidos
+ORDER BY DESC(?NumCursos) ?Apellidos
 ```
 
 ![Resultado Ejercicio 3](img/ej03_resultado.png)
