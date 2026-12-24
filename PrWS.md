@@ -157,7 +157,18 @@ WHERE {
 
 <!-- INICIO RESPUESTA -->
 ```sparql
-# Escribid aquí la consulta SPARQL
+PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?tenista ?nombre ?fechaNacimiento
+WHERE {
+   ?tenista a dbo:TennisPlayer .
+   ?tenista rdfs:label ?nombre .
+   ?tenista dbo:birthDate ?fechaNacimiento .
+   FILTER(LANG(?nombre) = "es")
+}
+ORDER BY ?fechaNacimiento
+LIMIT 10
 ```
 
 ![Resultado Ejercicio 5](img/ej05_resultado.png)
