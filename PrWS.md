@@ -181,10 +181,39 @@ LIMIT 10
 > Sobre **DBpedia**, plantead (**enunciado y código**) una consulta sobre un tema de vuestro interés. Se valorará el uso de `rdfs:label` con filtrado de idioma, el correcto manejo de tipos de datos, el formato de salida y la complejidad de la consulta (filtros, `OPTIONAL`, agregaciones o modificadores).
 
 <!-- INICIO RESPUESTA -->
-**Enunciado propuesto:**
+**Enunciado propuesto: Obtener las 10 películas con mayor duración registrada en DBpedia, excluyendo sagas, series y trilogías. Mostrar el título en español, la duración en horas y minutos y, si tiene, un director, ordenadas de mayor a menor duración.**
 
 ```sparql
-# Escribid aquí la consulta SPARQL
+PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?titulo
+       (CONCAT(STR(?horas), " h ", STR(?total - ?horas * 60), " min") AS ?duracion)
+       ?director
+WHERE {
+  {
+    SELECT ?peli ?titulo (xsd:integer(MAX(?segundos) / 60) AS ?total)
+           (SAMPLE(?nombreDirector) AS ?director)
+    WHERE {
+      ?peli a dbo:Film ;
+            dbo:runtime ?segundos .
+      FILTER (?segundos > 14400)
+      ?peli rdfs:label ?titulo .
+      FILTER (LANG(?titulo) = "es")
+      FILTER (!REGEX(?titulo, "serie|saga|trilog", "i"))
+      OPTIONAL {
+        ?peli dbo:director ?d .
+        ?d rdfs:label ?nombreDirector .
+        FILTER (LANG(?nombreDirector) = "es")
+      }
+    }
+    GROUP BY ?peli ?titulo
+  }
+  BIND (xsd:integer(FLOOR(?total / 60)) AS ?horas)
+}
+ORDER BY DESC(?total) ?titulo
+LIMIT 10
 ```
 
 ![Resultado Ejercicio 6](img/ej06_resultado.png)
