@@ -230,13 +230,38 @@ LIMIT 10
 ### 7.1. Dataset 1
 
 <!-- INICIO RESPUESTA -->
-- **Nombre y propósito:**
-- **Endpoint SPARQL:**
-- **Vocabularios / campos principales:**
-- **Enunciado de la consulta:**
+- **Nombre y propósito:** Wikidata, base de conocimiento libre, colaborativa y de propósito general, de la Fundación Wikimedia. Ofrece datos estructurados reutilizables.
+- **Endpoint SPARQL:** `https://query.wikidata.org/sparql` (es un editor web para hacer consultas online).
+- **Vocabularios / campos principales:** `wd:` (elementos) y `wdt:` (propiedades). La clase es videoconsola `wd:Q8076`; `P31` instancia de, `P279` subclase de, `P176` fabricante, `P577` fecha de publicación, `P571` fecha de creación, `P2664` unidades vendidas.
+- **Enunciado de la consulta:** las 10 videoconsolas más vendidas entre las lanzadas antes de 2026, con su fabricante si tiene, año de lanzamiento y unidades vendidas.
 
 ```sparql
-# Escribid aquí la consulta SPARQL
+SELECT ?NombreConsola ?Fabricante ?año ?vendidas
+WHERE {
+  {
+    SELECT ?consola (SAMPLE(?f) AS ?fab)
+           (YEAR(MIN(?fecha)) AS ?año) (MAX(?unidades) AS ?vendidas)
+    WHERE {
+      ?consola (wdt:P31|wdt:P279)/wdt:P279* wd:Q8076 ;
+               wdt:P2664 ?unidades ;
+               wdt:P577|wdt:P571 ?fecha .
+      OPTIONAL { ?consola wdt:P176 ?f }
+    }
+    GROUP BY ?consola
+    HAVING (MIN(?fecha) < "2026-01-01T00:00:00Z"^^xsd:dateTime)
+    ORDER BY DESC(?vendidas)
+    LIMIT 10
+  }
+  OPTIONAL { ?consola rdfs:label ?cEs  FILTER(LANG(?cEs) = "es") }
+  OPTIONAL { ?consola rdfs:label ?cMul FILTER(LANG(?cMul) = "mul") }
+  OPTIONAL { ?consola rdfs:label ?cEn  FILTER(LANG(?cEn) = "en") }
+  OPTIONAL { ?fab rdfs:label ?fEs  FILTER(LANG(?fEs) = "es") }
+  OPTIONAL { ?fab rdfs:label ?fMul FILTER(LANG(?fMul) = "mul") }
+  OPTIONAL { ?fab rdfs:label ?fEn  FILTER(LANG(?fEn) = "en") }
+  BIND (COALESCE(?cEs, ?cMul, ?cEn) AS ?NombreConsola)
+  BIND (COALESCE(?fEs, ?fMul, ?fEn) AS ?Fabricante)
+}
+ORDER BY DESC(?vendidas)
 ```
 
 ![Resultado Ejercicio 7.1](img/ej07_dataset1.png)
